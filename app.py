@@ -8,11 +8,11 @@ import streamlit as st
 
 from explain import explain_applicant
 from counterfactual import find_counterfactuals
+from audit import append_audit_record, load_audit_records, records_to_summary_df
 
 ARTIFACTS_DIR = Path("artifacts")
 MODEL_PATH = ARTIFACTS_DIR / "model.joblib"
 HOLDOUT_PATH = ARTIFACTS_DIR / "holdout.joblib"
-AUDIT_PATH = ARTIFACTS_DIR / "audit_log.jsonl"
 RESULTS_DIR = Path("results Fairlend")
 
 st.set_page_config(page_title="FairLend Prototype", layout="wide")
@@ -31,32 +31,13 @@ def get_holdout_bundle() -> dict:
 def load_cv_summary() -> pd.DataFrame | None:
     if not RESULTS_DIR.exists():
         return None
-    csv_files = list(RESULTS_DIR.glob("*.csv"))
-    for f in csv_files:
+    for f in RESULTS_DIR.glob("*.csv"):
         if "summary" in f.name.lower():
             try:
                 return pd.read_csv(f)
             except Exception:
                 pass
     return None
-
-
-def append_audit_record(record: dict) -> None:
-    AUDIT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    with AUDIT_PATH.open("a", encoding="utf-8") as f:
-        f.write(json.dumps(record, ensure_ascii=True) + "\n")
-
-
-def load_audit_records() -> list[dict]:
-    if not AUDIT_PATH.exists():
-        return []
-    rows = []
-    with AUDIT_PATH.open("r", encoding="utf-8", errors="replace") as f:
-        for line in f:
-            line = line.strip()
-            if line:
-                rows.append(json.loads(line))
-    return rows
 
 
 def render_group_fairness(group_series: pd.Series, y_pred: np.ndarray, y_true: pd.Series, label: str) -> None:
@@ -335,21 +316,49 @@ elif page == "Audit Log":
     st.title("Decision Audit Log")
     records = load_audit_records()
     if not records:
-        st.info("No decisions logged yet.")
+        st.info("No decisions logged yet. Submit an application on the Apply page to create an entry.")
     else:
-        df_audit = pd.DataFrame(records)
-        st.dataframe(df_audit, use_container_width=True)
-        st.download_button(
-            "Download Audit Log (JSONL)",
-            data="\n".join(json.dumps(r) for r in records),
-            file_name="fairlend_audit_log.jsonl",
-            mime="application/jsonl",
-        )
+        approved_count = sum(1 for r in records if r.get("decision") == "APPROVED")
+        a1, a2, a3 = st.columns(3)
+        a1.metric("Total Logged Decisions", len(records))
+        a2.metric("Approved", approved_count)
+        a3.metric("Approval Rate", f"{(approved_count / len(records)):.1%}")
+
+        summary_df = records_to_summary_df(records)
+        st.dataframe(summary_df, use_container_width=True, hide_index=True)
+
+        dl1, dl2 = st.columns(2)
+        with dl1:
+            st.download_button(
+                "Download Summary (CSV)",
+                data=summary_df.to_csv(index=False),
+                file_name="fairlend_audit_summary.csv",
+                mime="text/csv",
+            )
+        with dl2:
+            st.download_button(
+                "Download Full Records (JSONL)",
+                data="\n".join(json.dumps(r) for r in records),
+                file_name="fairlend_audit_log.jsonl",
+                mime="application/jsonl",
+            )
+
+        with st.expander("Inspect Latest Raw Audit Record (JSON)"):
+            st.json(records[-1])
 
 elif page == "About":
     st.title("About & Limitations")
     st.markdown(
-        "- **Dataset:** German Credit (credit-g), a historical/proxy benchmark dataset - not real current borrowers.\n"
-        "- **Sensitive features:** Kept out of model training features and tracked separately for fairness auditing.\n"
-        "- **Status:** Prototype built for demonstration and evaluation; **not for real lending decisions**."
+        "### Built vs. Planned\n"
+        "- **Built in this prototype:** Logistic regression scoring pipeline (`" + model_version + "`), "
+        "SHAP plain-language explanations, actionable non-demographic counterfactuals, live holdout "
+        "threshold fairness dashboard, and downloadable audit logging.\n"
+        "- **Planned / future upgrades:** Modern credit bureau features, larger calibrated datasets, "
+        "REST scoring API, and optional natural-language narrative wrapper.\n\n"
+        "### Important Limits\n"
+        "- **Proxy data:** Trained on the public German Credit (`credit-g`) benchmark dataset, which reflects "
+        "historical lending records rather than modern Indian or global retail borrowers.\n"
+        "- **Sensitive attributes:** `personal_status` and `age` are excluded from model training inputs "
+        "and retained separately only for fairness auditing.\n"
+        "- **Disclaimer:** **Not for real lending decisions.**"
     )
