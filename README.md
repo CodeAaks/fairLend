@@ -1,26 +1,30 @@
-# FairLend
 
-Explainable, bias-audited credit scoring for thin-file borrowers. Prototype by Aakriti Karan for AI VIBEATHON 1.0.
+# FairLend — Transparent & Auditable Credit Scoring Prototype
 
-## What it does
-Predicts repayment with logistic regression (benchmark: gradient boosting), explains each decision with SHAP, and audits fairness across groups.
+> **Disclaimer:** Prototype built on public proxy data (German Credit / `credit-g`). **Not for real lending decisions.**
 
-## What's in this repo
-- `fairlend_claims_check.py`: repeated cross-validation, fairness checks and SHAP plots
-- `results/`: figures and tables from the latest run
+FairLend is a prototype loan decisioning and fairness auditing application built with Python, scikit-learn, SHAP, and Streamlit. It demonstrates how an interpretable credit model can provide plain-language applicant explanations, actionable non-demographic recourse ("what would change this decision"), live fairness threshold analysis, and auditable decision records.
 
-## How to run
-Open a new Google Colab notebook, run `!pip install -q shap fairlearn`, then paste and run the script. It downloads the public German Credit dataset automatically.
+---
 
-## Results so far (German Credit, 50 train-test splits)
-- AUC: logistic regression 0.783, gradient boosting 0.784. The difference's range includes zero, so the models are comparable.
-- Fairness gaps are small for sex and larger for age (under 25 vs 25 and over). Sensitive attributes are not model inputs.
-- Mitigation reduced the age independence gap (0.140 to 0.063) with no accuracy change, and did not help for sex.
+## Application Screens
 
-## Limitations
-- Public proxy dataset with 1,000 records, so results may not carry over to Indian lending data.
-- Gaps show differences in outcomes, not proof of discrimination.
-- The audit trail, model card, counterfactual explanations and the app are planned, not built.
+1. **Apply:** Loan application form for key borrower and loan inputs (`credit_amount`, `duration`, `installment_commitment`, `checking_status`, `savings_status`, `employment`) with an adjustable approval threshold. Unasked features use typical dataset defaults and are explicitly disclosed.
+2. **Decision:** Displays `APPROVED` or `REJECTED`, predicted repayment probability, top plain-language SHAP drivers, and actionable counterfactual suggestions (never suggesting changes to sensitive or demographic attributes).
+3. **Lender View:** Interactive threshold slider evaluating the 30% holdout set (`300` unseen applicants) across `personal_status` and age groups, displaying approval rate gaps, min/max approval ratios, and multi-split cross-validation context.
+4. **Audit Log:** Persistent record of decisions with timestamps, model version (`lr-16bdb212`), inputs, scores, reasons, and CSV / JSONL export.
+5. **About:** Transparent breakdown of built vs. planned capabilities and dataset limitations.
 
-## Credits
-scikit-learn, SHAP, Fairlearn, the German Credit dataset (UCI/OpenML), *Fairness and Machine Learning* by Barocas, Hardt and Narayanan, and the RBI FREE-AI Committee report (2025).
+---
+
+## Repository Structure
+
+- `train.py` — Trains the 70/30 Logistic Regression pipeline (excluding sensitive features from model inputs) and saves `artifacts/model.joblib` and `artifacts/holdout.joblib`.
+- `explain.py` — Computes SHAP feature contributions and maps dataset codes into plain-language sentences.
+- `counterfactual.py` — Searches small, realistic adjustments on changeable loan/account features to flip rejected decisions.
+- `audit.py` — Appends, loads, formats, and exports decision audit logs.
+- `app.py` — Multi-page Streamlit application.
+- `simulations.py` & `results Fairlend/` — Multi-split cross-validation experiments and reliability evidence.
+- `requirements.txt` — Python dependencies.
+
+---
