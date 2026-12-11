@@ -17,7 +17,7 @@ RESULTS_DIR = Path(__file__).parent / "results Fairlend"
 
 st.set_page_config(
     page_title="FairLend | Transparent Credit Scoring",
-    page_icon="âš–ï¸",
+    page_icon="",
     layout="wide",
     initial_sidebar_state="expanded",
 )
@@ -25,31 +25,101 @@ st.set_page_config(
 st.markdown(
     """
     <style>
-  /* FairLend High-Contrast Readability Block */
-  .stApp, [data-testid="stAppViewContainer"] {
-    background-color: #F8FAFC !important;
+  @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+  /* Base Canvas & Typography */
+  html, body, .stApp, [data-testid="stAppViewContainer"] {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+    background-color: #F4F7FA !important;
     color: #0F172A !important;
   }
-  .stApp p, .stApp span, .stApp label, .stApp li, .stApp div {
-    color: inherit;
+
+  /* Sidebar Styling */
+  [data-testid="stSidebar"] {
+    background-color: #0B132B !important;
+    border-right: 1px solid #1E293B !important;
   }
+  [data-testid="stSidebar"] * {
+    color: #F8FAFC !important;
+  }
+  [data-testid="stSidebar"] .stRadio label:hover {
+    background-color: rgba(13, 148, 136, 0.18) !important;
+    border-radius: 8px;
+  }
+
+  /* Hero Banner */
   .hero-box {
-    background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%) !important;
-    color: #F8FAFC !important;
-    border-radius: 14px;
-    padding: 20px 24px;
+    background: linear-gradient(125deg, #0B132B 0%, #1C2541 60%, #0F766E 100%) !important;
+    color: #FFFFFF !important;
+    padding: 26px 30px !important;
+    border-radius: 16px !important;
+    box-shadow: 0 10px 25px -5px rgba(11, 19, 43, 0.18) !important;
+    margin-bottom: 1.5rem !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
   }
-  .hero-box .hero-title, .hero-box .hero-sub {
-    color: #F8FAFC !important;
+  .hero-box .hero-title {
+    font-size: 1.75rem !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.02em !important;
+    color: #FFFFFF !important;
+    margin-bottom: 6px !important;
   }
-  .metric-card, .info-card, [class*="card"] {
+  .hero-box .hero-sub {
+    font-size: 0.98rem !important;
+    color: #CBD5E1 !important;
+    margin: 0 !important;
+  }
+
+  /* Elevated Metric & Content Cards */
+  [data-testid="stMetric"], .metric-card, .info-card, [class*="card"] {
     background-color: #FFFFFF !important;
     color: #0F172A !important;
-    border: 1px solid #CBD5E1 !important;
-    border-radius: 12px;
+    border: 1px solid #E2E8F0 !important;
+    border-radius: 14px !important;
+    padding: 16px 20px !important;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04) !important;
   }
+  [data-testid="stMetricLabel"] * {
+    color: #475569 !important;
+    font-weight: 600 !important;
+    font-size: 0.85rem !important;
+  }
+  [data-testid="stMetricValue"] * {
+    color: #0B132B !important;
+    font-weight: 700 !important;
+  }
+
+  /* Primary Action Buttons */
+  .stButton > button, .stDownloadButton > button {
+    background: linear-gradient(135deg, #0D9488 0%, #0F766E 100%) !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    border-radius: 10px !important;
+    padding: 0.55rem 1.25rem !important;
+    font-weight: 600 !important;
+    box-shadow: 0 4px 10px rgba(13, 148, 136, 0.25) !important;
+    transition: all 0.2s ease !important;
+  }
+  .stButton > button:hover, .stDownloadButton > button:hover {
+    background: linear-gradient(135deg, #0F766E 0%, #115E59 100%) !important;
+    transform: translateY(-1px);
+  }
+
+  /* Tables & Dataframes */
   [data-testid="stDataFrame"] {
     background-color: #FFFFFF !important;
+    border: 1px solid #E2E8F0 !important;
+    border-radius: 12px !important;
+    overflow: hidden !important;
+  }
+
+  /* Form Inputs & Labels */
+  .stApp label, .stApp p, .stApp li {
+    color: #1E293B !important;
+  }
+  h1, h2, h3, h4 {
+    color: #0B132B !important;
+    letter-spacing: -0.015em !important;
   }
 </style>
     """,
@@ -141,7 +211,7 @@ options = bundle["options"]
 model_version = bundle["model_version"]
 
 with st.sidebar:
-    st.markdown("## âš–ï¸ FairLend")
+    st.markdown("##  FairLend")
     st.caption("Explainable & Auditable Credit Scoring")
     st.divider()
     page = st.radio(
@@ -401,7 +471,7 @@ elif page == "Decision":
             st.success("This application already meets or exceeds the approval cutoff.")
         elif latest["counterfactuals"]:
             for s in latest["counterfactuals"]:
-                st.markdown(f'<div class="recourse-card">ðŸ’¡ {s}</div>', unsafe_allow_html=True)
+                st.markdown(f'<div class="recourse-card"> {s}</div>', unsafe_allow_html=True)
         else:
             st.info(
                 "No single-step adjustment on changeable loan/account fields crossed the threshold "
@@ -540,5 +610,6 @@ elif page == "About":
             "- **Protected Attributes:** `personal_status`, `age` and `foreign_worker` are withheld from model training.\n"
             "- **Prototype Status:** Designed for demonstration and fairness evaluationâ€”**not for real lending decisions**."
         )
+
 
 
