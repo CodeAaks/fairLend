@@ -25,119 +25,33 @@ st.set_page_config(
 st.markdown(
     """
     <style>
-    .stApp {
-        background-color: #F8FAFC;
-        color: #0F172A;
-    }
-    section[data-testid="stSidebar"] {
-        background-color: #0F172A;
-        color: #F8FAFC;
-    }
-    section[data-testid="stSidebar"] * {
-        color: #F8FAFC !important;
-    }
-    .proto-banner {
-        background: linear-gradient(90deg, #FEF3C7 0%, #FDE68A 100%);
-        border-left: 4px solid #D97706;
-        color: #78350F;
-        padding: 10px 16px;
-        border-radius: 8px;
-        font-size: 0.9rem;
-        font-weight: 500;
-        margin-bottom: 1.2rem;
-    }
-    .hero-box {
-        background: #FFFFFF;
-        border: 1px solid #E2E8F0;
-        border-radius: 12px;
-        padding: 20px 24px;
-        margin-bottom: 1.2rem;
-        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
-    }
-    .hero-title {
-        font-size: 1.75rem;
-        font-weight: 700;
-        color: #0F172A;
-        margin: 0 0 4px 0;
-    }
-    .hero-sub {
-        font-size: 0.95rem;
-        color: #475569;
-        margin: 0;
-    }
-    div[data-testid="stMetric"] {
-        background-color: #FFFFFF;
-        border: 1px solid #E2E8F0;
-        padding: 14px 18px;
-        border-radius: 12px;
-        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
-    }
-    .badge-approved {
-        display: inline-block;
-        background-color: #DCFCE7;
-        color: #166534;
-        border: 1px solid #86EFAC;
-        font-weight: 700;
-        padding: 4px 14px;
-        border-radius: 999px;
-        font-size: 0.85rem;
-        letter-spacing: 0.04em;
-    }
-    .badge-rejected {
-        display: inline-block;
-        background-color: #FEE2E2;
-        color: #991B1B;
-        border: 1px solid #FCA5A5;
-        font-weight: 700;
-        padding: 4px 14px;
-        border-radius: 999px;
-        font-size: 0.85rem;
-        letter-spacing: 0.04em;
-    }
-    .factor-card-pos {
-        background: #FFFFFF;
-        border: 1px solid #E2E8F0;
-        border-left: 4px solid #10B981;
-        border-radius: 10px;
-        padding: 12px 16px;
-        margin-bottom: 10px;
-    }
-    .factor-card-neg {
-        background: #FFFFFF;
-        border: 1px solid #E2E8F0;
-        border-left: 4px solid #EF4444;
-        border-radius: 10px;
-        padding: 12px 16px;
-        margin-bottom: 10px;
-    }
-    .recourse-card {
-        background: #F0FDF4;
-        border: 1px solid #BBF7D0;
-        border-radius: 10px;
-        padding: 14px 18px;
-        margin-bottom: 10px;
-        color: #14532D;
-    }
-    div.stButton > button[kind="primary"], div[data-testid="stFormSubmitButton"] > button {
-        background-color: #0F172A;
-        color: #FFFFFF;
-        border-radius: 8px;
-        font-weight: 600;
-        border: none;
-        padding: 0.55rem 1.2rem;
-    }
-    div[data-testid="stFormSubmitButton"] > button:hover {
-        background-color: #1E293B;
-        color: #FFFFFF;
-    }
-            .hero-box, .hero-box *,
-        [class*="card"], [class*="card"] p, [class*="card"] span, [class*="card"] li {
-            color: #0F172A;
-        }
-        .hero-box .hero-sub {
-            color: #334155 !important;
-        }
-    </style>
+  /* FairLend High-Contrast Readability Block */
+  .stApp, [data-testid="stAppViewContainer"] {
+    background-color: #F8FAFC !important;
+    color: #0F172A !important;
+  }
+  .stApp p, .stApp span, .stApp label, .stApp li, .stApp div {
+    color: inherit;
+  }
+  .hero-box {
+    background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%) !important;
+    color: #F8FAFC !important;
+    border-radius: 14px;
+    padding: 20px 24px;
+  }
+  .hero-box .hero-title, .hero-box .hero-sub {
+    color: #F8FAFC !important;
+  }
+  .metric-card, .info-card, [class*="card"] {
+    background-color: #FFFFFF !important;
+    color: #0F172A !important;
+    border: 1px solid #CBD5E1 !important;
+    border-radius: 12px;
+  }
+  [data-testid="stDataFrame"] {
+    background-color: #FFFFFF !important;
+  }
+</style>
     """,
     unsafe_allow_html=True,
 )
@@ -626,4 +540,5 @@ elif page == "About":
             "- **Protected Attributes:** `personal_status`, `age` and `foreign_worker` are withheld from model training.\n"
             "- **Prototype Status:** Designed for demonstration and fairness evaluationâ€”**not for real lending decisions**."
         )
+
 
