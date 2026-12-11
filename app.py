@@ -1,4 +1,4 @@
-﻿from datetime import datetime, timezone
+from datetime import datetime, timezone
 from pathlib import Path
 import json
 import joblib
@@ -616,6 +616,6 @@ elif page == "About":
         st.markdown(
             "### Limitations & Guardrails\n"
             "- **Proxy Benchmark Data:** Built on the public German Credit (`credit-g`) dataset, which reflects historical lending records rather than contemporary borrowers.\n"
-            "- **Protected Attributes:** `personal_status` and `age` are withheld from model training and used solely to audit group outcomes.\n"
+            "- **Protected Attributes:** `personal_status`, `age` and `foreign_worker` are withheld from model training.\n"
             "- **Prototype Status:** Designed for demonstration and fairness evaluation—**not for real lending decisions**."
         )

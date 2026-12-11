@@ -21,7 +21,7 @@ df = data.frame.copy()
 
 y = (df["class"].astype(str) == "good").astype(int)
 
-sensitive_cols = [c for c in ["personal_status", "age"] if c in df.columns]
+sensitive_cols = [c for c in ["personal_status", "age", "foreign_worker"] if c in df.columns]
 sensitive_df = df[sensitive_cols].copy()
 
 drop_cols = ["class"] + sensitive_cols

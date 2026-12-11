@@ -1,5 +1,5 @@
 scenario,n_samples,roc_auc,accuracy,approval_rate,mean_probability
-1_clean_baseline,300,0.772,0.74,0.76,0.698
-2_missing_20pct_with_fallback,300,0.734,0.74,0.833,0.728
-3_noisy_inputs_25pct,300,0.747,0.72,0.793,0.709
-4_covariate_shift_larger_loans,300,0.775,0.727,0.667,0.632
+1_clean_baseline,300,0.769,0.737,0.763,0.697
+2_missing_20pct_with_fallback,300,0.712,0.747,0.84,0.732
+3_noisy_inputs_25pct,300,0.747,0.747,0.78,0.702
+4_covariate_shift_larger_loans,300,0.773,0.727,0.673,0.63

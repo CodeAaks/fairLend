@@ -17,7 +17,7 @@ def run_proxy_check() -> dict:
         "age_under_25": (pd.to_numeric(df["age"], errors="coerce") < 25).astype(int),
     }
 
-    drop_cols = [c for c in ["class", "personal_status", "age"] if c in df.columns]
+    drop_cols = [c for c in ["class", "personal_status", "age", "foreign_worker"] if c in df.columns]
     X = df.drop(columns=drop_cols)
 
     cat_cols = X.select_dtypes(include=["category", "object"]).columns.tolist()
