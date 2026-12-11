@@ -130,6 +130,13 @@ st.markdown(
         background-color: #1E293B;
         color: #FFFFFF;
     }
+            .hero-box, .hero-box *,
+        [class*="card"], [class*="card"] p, [class*="card"] span, [class*="card"] li {
+            color: #0F172A;
+        }
+        .hero-box .hero-sub {
+            color: #334155 !important;
+        }
     </style>
     """,
     unsafe_allow_html=True,
@@ -619,3 +626,4 @@ elif page == "About":
             "- **Protected Attributes:** `personal_status`, `age` and `foreign_worker` are withheld from model training.\n"
             "- **Prototype Status:** Designed for demonstration and fairness evaluationâ€”**not for real lending decisions**."
         )
+
