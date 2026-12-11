@@ -3,3 +3,8 @@ __pycache__/
 *.pyc
 *.pyo
 .DS_Store
+*_out.txt
+/fig*.png
+/cv_results.csv
+/cv_summary.csv
+*_out.txt

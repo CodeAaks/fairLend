@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+﻿from datetime import datetime, timezone
 from pathlib import Path
 import json
 import joblib
@@ -13,11 +13,11 @@ from audit import append_audit_record, load_audit_records, records_to_summary_df
 ARTIFACTS_DIR = Path("artifacts")
 MODEL_PATH = ARTIFACTS_DIR / "model.joblib"
 HOLDOUT_PATH = ARTIFACTS_DIR / "holdout.joblib"
-RESULTS_DIR = Path("results Fairlend")
+RESULTS_DIR = Path(__file__).parent / "results Fairlend"
 
 st.set_page_config(
     page_title="FairLend | Transparent Credit Scoring",
-    page_icon="⚖️",
+    page_icon="âš–ï¸",
     layout="wide",
     initial_sidebar_state="expanded",
 )
@@ -220,7 +220,7 @@ options = bundle["options"]
 model_version = bundle["model_version"]
 
 with st.sidebar:
-    st.markdown("## ⚖️ FairLend")
+    st.markdown("## âš–ï¸ FairLend")
     st.caption("Explainable & Auditable Credit Scoring")
     st.divider()
     page = st.radio(
@@ -480,7 +480,7 @@ elif page == "Decision":
             st.success("This application already meets or exceeds the approval cutoff.")
         elif latest["counterfactuals"]:
             for s in latest["counterfactuals"]:
-                st.markdown(f'<div class="recourse-card">💡 {s}</div>', unsafe_allow_html=True)
+                st.markdown(f'<div class="recourse-card">ðŸ’¡ {s}</div>', unsafe_allow_html=True)
         else:
             st.info(
                 "No single-step adjustment on changeable loan/account fields crossed the threshold "
@@ -609,7 +609,7 @@ elif page == "About":
             "### What Is Built\n"
             f"- **Interpretable Scoring (`{model_version}`):** Calibrated Logistic Regression trained on non-sensitive financial and loan attributes.\n"
             "- **Plain-Language Attribution:** SHAP feature contributions mapped to human-readable sentences.\n"
-            "- **Ethical Counterfactual Recourse:** Searches only changeable financial/loan parameters—never demographic or proxy fields.\n"
+            "- **Ethical Counterfactual Recourse:** Searches only changeable financial/loan parametersâ€”never demographic or proxy fields.\n"
             "- **Fairness & Auditability:** Live threshold parity auditing and downloadable JSONL/CSV decision trails."
         )
     with c2:
@@ -617,5 +617,5 @@ elif page == "About":
             "### Limitations & Guardrails\n"
             "- **Proxy Benchmark Data:** Built on the public German Credit (`credit-g`) dataset, which reflects historical lending records rather than contemporary borrowers.\n"
             "- **Protected Attributes:** `personal_status`, `age` and `foreign_worker` are withheld from model training.\n"
-            "- **Prototype Status:** Designed for demonstration and fairness evaluation—**not for real lending decisions**."
+            "- **Prototype Status:** Designed for demonstration and fairness evaluationâ€”**not for real lending decisions**."
         )
