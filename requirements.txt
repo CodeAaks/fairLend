@@ -1,6 +1,6 @@
-scikit-learn
+﻿scikit-learn
 pandas
 numpy
 joblib
 shap
-streamlit
+streamlit==1.68.0
